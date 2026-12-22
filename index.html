@@ -3,142 +3,682 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#183b2c">
-  <meta name="description" content="Cardápio digital do Café da Luz, em Clevelândia - PR. Faça seu pedido pelo WhatsApp.">
-  <title>Café da Luz · Cardápio digital</title>
-  <link rel="preconnect" href="https://images.unsplash.com">
+  <meta name="theme-color" content="#090b0a">
+  <meta name="description" content="Confira o cardápio do Café da Luz e faça seu pedido pelo WhatsApp.">
+  <title>Café da Luz</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root{--green:#183b2c;--green-light:#244c38;--gold:#c7a45b;--cream:#f7f3e9;--paper:#fffdf8;--ink:#282b24;--muted:#77786e;--line:#e9e3d6;--shadow:0 12px 32px rgba(34,45,32,.09)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.screen{display:none;min-height:100svh}.screen.active{display:block}.serif,h1,h2{font-family:'Playfair Display',Georgia,serif}.cover{position:relative;display:none;place-items:center;min-height:100svh;padding:28px;background:linear-gradient(180deg,rgba(13,29,21,.25),rgba(13,29,21,.43) 38%,rgba(13,29,21,.88)),url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;color:#fff;text-align:center}.cover.active{display:grid}.cover-content{width:min(100%,560px);padding:56px 10px}.eyebrow,.kicker{color:var(--gold);font-size:.75rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase}.cover h1{margin:14px 0 8px;font-size:clamp(3.2rem,12vw,6.1rem);line-height:1.04}.cover p{margin:0 0 30px;color:rgba(255,255,255,.88);font-size:1.05rem}.primary-btn,.whatsapp-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:14px 20px;border:0;border-radius:13px;background:var(--gold);color:#18271d;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.12);transition:transform .15s,filter .15s}.primary-btn:hover,.whatsapp-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}.cover .primary-btn{width:min(100%,300px);margin:auto}.app-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px max(16px,calc((100vw - 760px)/2));border-bottom:1px solid rgba(24,59,44,.08);background:rgba(247,243,233,.96);backdrop-filter:blur(12px)}.back-btn{display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 10px;border:0;border-radius:10px;background:transparent;color:var(--green);font-weight:700}.back-btn:hover{background:#ebe7db}.brand{color:var(--green);font-family:'Playfair Display',Georgia,serif;font-size:1.1rem;font-weight:700}.header-note{color:var(--muted);font-size:.75rem}.container{width:min(100% - 32px,760px);margin:0 auto}.menu-intro{padding:34px 0 20px}.kicker{margin:0 0 8px;color:#98783c}.menu-intro h2{margin:0;color:var(--green);font-size:2rem}.menu-intro>p:last-child{margin:8px 0 0;color:var(--muted);line-height:1.5}.section-label{margin:0 0 12px;color:#76776d;font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding-bottom:106px}.product-card{overflow:hidden;border:1px solid rgba(24,59,44,.08);border-radius:16px;background:var(--paper);box-shadow:0 5px 16px rgba(34,45,32,.045)}.product-photo{position:relative;display:grid;place-items:center;aspect-ratio:1.35/1;overflow:hidden;background:#e9e3d6;color:var(--green)}.product-photo img{width:100%;height:100%;object-fit:cover}.placeholder{font-size:2.1rem}.product-info{padding:12px}.product-info h3{min-height:2.6em;margin:0;color:var(--green);font-size:.94rem;line-height:1.3}.product-price{min-height:1.5em;margin:7px 0 11px;font-size:.9rem;font-weight:700}.product-price.consult{color:#98783c;font-size:.78rem;font-weight:600}.add-btn{width:100%;min-height:42px;padding:9px 7px;border:1px solid var(--green);border-radius:10px;background:var(--green);color:white;font-size:.85rem;font-weight:700}.add-btn:hover{background:var(--green-light)}.add-btn.added{border-color:#d6e0d6;background:#edf2eb;color:var(--green)}.bottom-bar{position:fixed;right:0;bottom:0;left:0;z-index:6;padding:12px max(16px,calc((100vw - 760px)/2));border-top:1px solid var(--line);background:rgba(247,243,233,.96);backdrop-filter:blur(12px)}.count-pill{display:inline-grid;min-width:27px;height:27px;place-items:center;padding:0 7px;border-radius:20px;background:var(--green);color:#fff}.order-wrap{padding:30px 0 44px}.order-title{margin:0;color:var(--green);font-size:2rem}.order-subtitle{margin:8px 0 20px;color:var(--muted);line-height:1.5}.order-card{margin-bottom:14px;padding:16px;border:1px solid rgba(24,59,44,.08);border-radius:16px;background:var(--paper);box-shadow:0 5px 16px rgba(34,45,32,.04)}.cart-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.cart-row:first-child{padding-top:2px}.cart-name{color:var(--green);font-weight:700;line-height:1.35}.cart-unit{margin-top:4px;color:var(--muted);font-size:.78rem}.cart-controls{display:flex;align-items:center;gap:9px;flex-shrink:0}.qty-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--green);font-size:1.25rem;font-weight:700}.qty-number{min-width:16px;text-align:center;font-weight:700}.total-row{display:flex;justify-content:space-between;gap:12px;padding-top:15px;color:var(--green);font-size:1.05rem}.total-caption{margin:8px 0 0;color:var(--muted);font-size:.78rem;line-height:1.45}.empty{padding:18px 5px;text-align:center;color:var(--muted);line-height:1.5}.empty-icon{font-size:2rem}.field{margin-bottom:15px}.field:last-child{margin-bottom:0}.field label{display:block;margin-bottom:7px;color:var(--green);font-size:.9rem;font-weight:700}.field input,.field textarea{width:100%;min-height:48px;padding:12px;border:1px solid #dcd7ca;border-radius:10px;background:#fff;color:var(--ink)}.field textarea{min-height:92px;resize:vertical}.form-hint{margin:-8px 0 16px;color:var(--muted);font-size:.77rem}.order-actions{display:grid;gap:11px}.whatsapp-btn{background:var(--green);color:white}.whatsapp-btn:disabled{cursor:not-allowed;opacity:.48;transform:none}.continue-btn{min-height:50px;border:1px solid var(--green);border-radius:12px;background:transparent;color:var(--green);font-weight:700}.continue-btn:hover{background:#ebe7db}.footer-note{margin:17px 0 0;color:var(--muted);font-size:.78rem;line-height:1.55;text-align:center}.toast{position:fixed;right:16px;bottom:84px;left:16px;z-index:10;width:max-content;max-width:calc(100% - 32px);margin:auto;padding:12px 17px;border-radius:12px;background:var(--green);color:white;font-size:.9rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}.toast.show{opacity:1;transform:translateY(0)}
-    @media(min-width:650px){.container{width:min(100% - 48px,760px)}.product-grid{gap:18px}.product-info{padding:15px}.product-info h3{font-size:1rem}.product-photo{aspect-ratio:1.5/1}.app-header{padding-right:max(24px,calc((100vw - 760px)/2));padding-left:max(24px,calc((100vw - 760px)/2))}.bottom-bar{padding-right:max(24px,calc((100vw - 760px)/2));padding-left:max(24px,calc((100vw - 760px)/2))}}
-    @media(max-width:360px){.container{width:calc(100% - 24px)}.product-grid{gap:9px}.product-info{padding:10px}.product-info h3{font-size:.86rem}.add-btn{min-height:40px;font-size:.8rem}.app-header{gap:3px}.header-note{font-size:.68rem}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+    :root {
+      --preto: #090b0a;
+      --preto-2: #111613;
+      --creme: #f7f1e6;
+      --dourado: #d5ad62;
+      --texto: #f3ede2;
+      --cinza: #9da49c;
+      --borda: rgba(232, 215, 183, .18);
+      --verde: #173326;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--preto);
+      color: var(--texto);
+      font-family: "DM Sans", sans-serif;
+    }
+    button, input { font: inherit; }
+    button, a { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--dourado);
+      outline-offset: 3px;
+    }
+
+    .topo {
+      position: fixed;
+      z-index: 10;
+      inset: 0 0 auto;
+      height: 72px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(9, 11, 10, .86);
+      border-bottom: 1px solid var(--borda);
+      backdrop-filter: blur(15px);
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--dourado);
+      border-radius: 50%;
+      color: var(--dourado);
+    }
+    .logo strong {
+      display: block;
+      color: var(--creme);
+      font: 700 25px/20px "Cormorant Garamond", serif;
+    }
+    .logo small {
+      color: var(--dourado);
+      font-size: 9px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    nav { display: flex; gap: 30px; margin: 0 35px 0 auto; }
+    nav a { color: #c5c7be; font-size: 11px; }
+    nav a:hover { color: var(--dourado); }
+    .botao-pedido {
+      border: 0;
+      color: var(--creme);
+      background: transparent;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .contador {
+      display: inline-grid;
+      place-items: center;
+      width: 21px;
+      height: 21px;
+      margin-left: 6px;
+      border-radius: 50%;
+      color: var(--preto);
+      background: var(--dourado);
+    }
+
+    .hero {
+      min-height: 750px;
+      padding: 150px 8% 90px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 40%, rgba(67, 91, 68, .27), transparent 35%),
+        radial-gradient(circle at 10% 80%, rgba(199, 154, 75, .10), transparent 30%);
+    }
+    .hero-texto { width: 50%; position: relative; z-index: 2; }
+    .etiqueta {
+      color: var(--dourado);
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 18px 0 0;
+      color: var(--creme);
+      font: 600 clamp(65px, 9vw, 125px)/.78 "Cormorant Garamond", serif;
+      letter-spacing: -.06em;
+    }
+    h1 em { color: var(--dourado); }
+    .descricao-hero {
+      max-width: 320px;
+      margin: 32px 0;
+      color: #afb5ad;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .botao-hero {
+      display: inline-block;
+      padding: 14px 18px;
+      color: var(--preto);
+      background: var(--creme);
+      font-size: 11px;
+      font-weight: bold;
+      border-radius: 3px;
+    }
+    .botao-hero:hover { background: var(--dourado); }
+    .hero-imagem {
+      position: absolute;
+      right: 10%;
+      width: min(40vw, 470px);
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 18px;
+      background:
+        linear-gradient(rgba(0,0,0,.12), rgba(0,0,0,.65)),
+        url("https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=85")
+        center / cover;
+      box-shadow: 0 25px 80px rgba(0,0,0,.5);
+    }
+    .hero-legenda {
+      position: absolute;
+      left: 28px;
+      bottom: 25px;
+      color: var(--creme);
+      font: italic 19px "Cormorant Garamond", serif;
+    }
+    .hero-legenda strong { color: var(--dourado); font-size: 12px; }
+
+    .cardapio { padding: 90px 8%; background: var(--preto-2); }
+    .titulo-secao {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 25px;
+    }
+    h2 {
+      margin: 10px 0 0;
+      color: var(--creme);
+      font: 600 clamp(42px, 5vw, 70px)/.85 "Cormorant Garamond", serif;
+    }
+    .observacao { color: var(--cinza); font-size: 11px; }
+    .busca {
+      width: 100%;
+      max-width: 500px;
+      margin-bottom: 20px;
+      padding: 14px;
+      border: 1px solid var(--borda);
+      border-radius: 4px;
+      outline: none;
+      color: var(--creme);
+      background: rgba(255,255,255,.04);
+    }
+    .categorias { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 28px; }
+    .categorias button {
+      flex: 0 0 auto;
+      padding: 10px 15px;
+      border: 1px solid var(--borda);
+      border-radius: 30px;
+      color: var(--cinza);
+      background: transparent;
+      font-size: 11px;
+    }
+    .categorias button.ativa {
+      color: var(--preto);
+      border-color: var(--dourado);
+      background: var(--dourado);
+    }
+    .lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .produto {
+      min-height: 180px;
+      padding: 19px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--borda);
+      border-radius: 5px;
+      background: rgba(255,255,255,.035);
+      transition: .2s;
+    }
+    .produto:hover {
+      transform: translateY(-4px);
+      border-color: var(--dourado);
+      background: rgba(213,173,98,.08);
+    }
+    .produto-topo { display: flex; justify-content: space-between; align-items: center; }
+    .categoria {
+      color: var(--dourado);
+      font-size: 9px;
+      font-weight: bold;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .favorito {
+      border: 0;
+      color: #777f78;
+      background: transparent;
+      font-size: 20px;
+    }
+    .favorito.selecionado { color: #d8896a; }
+    .produto h3 {
+      margin: 22px 0 4px;
+      color: var(--creme);
+      font: 600 27px/1 "Cormorant Garamond", serif;
+    }
+    .produto p { margin: 4px 0; color: var(--cinza); font-size: 11px; }
+    .temperaturas { display: flex; gap: 5px; margin-top: 12px; }
+    .temperaturas button {
+      padding: 5px 8px;
+      border: 1px solid var(--borda);
+      border-radius: 3px;
+      color: var(--cinza);
+      background: transparent;
+      font-size: 9px;
+    }
+    .temperaturas button.selecionada { color: var(--preto); background: var(--dourado); }
+    .rodape-produto {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 18px;
+    }
+    .preco { color: var(--dourado); font-weight: bold; }
+    .adicionar {
+      padding: 8px 10px;
+      border: 0;
+      border-radius: 3px;
+      color: var(--preto);
+      background: var(--creme);
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .adicionar:hover { background: var(--dourado); }
+
+    .informacoes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 32px 8%;
+      background: #060807;
+    }
+    .informacoes div, .informacoes a { color: #e9ddc7; font-size: 11px; }
+    .informacoes strong { color: var(--dourado); }
+    .assinatura {
+      position: fixed;
+      z-index: 20;
+      left: 18px;
+      bottom: 18px;
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding: 8px 11px 8px 8px;
+      border: 1px solid rgba(228,199,131,.3);
+      border-radius: 4px;
+      color: var(--creme);
+      background: rgba(9,11,10,.9);
+    }
+    .assinatura-logo {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--preto);
+      background: var(--dourado);
+      font: italic bold 21px "Cormorant Garamond", serif;
+    }
+    .assinatura b { display: block; color: var(--dourado); font-size: 12px; }
+    .assinatura small, .assinatura em { display: block; font-size: 8px; font-style: normal; }
+    .carrinho-flutuante {
+      position: fixed;
+      z-index: 15;
+      right: 20px;
+      bottom: 20px;
+      padding: 14px 18px;
+      border: 0;
+      border-radius: 4px;
+      color: var(--preto);
+      background: var(--dourado);
+      font-weight: bold;
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .carrinho {
+      position: fixed;
+      z-index: 30;
+      top: 0;
+      right: 0;
+      width: min(420px, 100%);
+      height: 100vh;
+      padding: 28px 24px;
+      overflow-y: auto;
+      color: #173326;
+      background: var(--creme);
+      box-shadow: -10px 0 40px rgba(0,0,0,.4);
+    }
+    .carrinho[hidden] { display: none; }
+    .carrinho-cabecalho {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #ded3c0;
+      padding-bottom: 20px;
+    }
+    .carrinho h2 { color: var(--verde); font-size: 35px; }
+    .fechar { border: 0; color: #59655b; background: transparent; font-size: 25px; }
+    .item-carrinho {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 17px 0;
+      border-bottom: 1px solid #ded3c0;
+    }
+    .item-carrinho strong { display: block; font: 600 20px "Cormorant Garamond", serif; }
+    .item-carrinho small { color: #747c73; }
+    .quantidade button {
+      width: 27px;
+      height: 27px;
+      border: 1px solid #d9cbb6;
+      color: var(--verde);
+      background: transparent;
+    }
+    .localizacao {
+      width: 100%;
+      margin: 20px 0;
+      padding: 12px;
+      border: 1px solid #d9cbb6;
+      outline: none;
+      background: white;
+    }
+    .whatsapp {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      color: white;
+      background: var(--verde);
+      font-weight: bold;
+    }
+    .vazio { padding: 45px 5px; text-align: center; color: #747c73; }
+
+    @media (max-width: 800px) {
+      nav { display: none; }
+      .hero { min-height: 750px; padding: 130px 22px 70px; align-items: flex-start; }
+      .hero-texto { width: 100%; }
+      .hero-imagem { right: 13%; bottom: 45px; top: auto; width: 72vw; }
+      .lista { grid-template-columns: 1fr; }
+      .cardapio { padding: 75px 22px; }
+      .titulo-secao { display: block; }
+      .observacao { display: block; margin-top: 10px; }
+      .informacoes { grid-template-columns: 1fr; padding: 30px 22px 100px; }
+      .assinatura { bottom: 72px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <section class="screen cover active" id="home" aria-label="Início">
-      <div class="cover-content">
-        <div class="eyebrow">Feito com carinho</div>
-        <h1>Café da Luz</h1>
-        <p>Cardápio digital · Clevelândia - PR</p>
-        <button class="primary-btn" type="button" onclick="showScreen('menu')">Ver cardápio <span aria-hidden="true">→</span></button>
+  <header class="topo">
+    <a href="#inicio" class="logo">
+      <span class="logo-mark" aria-hidden="true">✦</span>
+      <span><strong>Café da Luz</strong><small>café & carinho</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button class="botao-pedido" type="button" onclick="abrirCarrinho()">
+      Meu pedido 🛍 <span class="contador" id="contador">0</span>
+    </button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-texto">
+        <div class="etiqueta">✦ café da luz · cleve</div>
+        <h1>O sabor<br>começa <em>aqui.</em></h1>
+        <p class="descricao-hero">Uma pausa bonita, um café passado na hora e aquela vontade de ficar mais um pouco.</p>
+        <a class="botao-hero" href="#cardapio">Explorar o cardápio ↗</a>
+      </div>
+      <div class="hero-imagem" role="img" aria-label="Doce artesanal do Café da Luz">
+        <div class="hero-legenda">feito na hora<br><strong>com boas energias</strong></div>
       </div>
     </section>
 
-    <section class="screen" id="menu" aria-label="Cardápio">
-      <header class="app-header">
-        <button class="back-btn" type="button" onclick="showScreen('home')" aria-label="Voltar para a capa"><span aria-hidden="true">←</span> Início</button>
-        <div class="brand">Café da Luz</div>
-        <span class="header-note">Clevelândia · PR</span>
-      </header>
-      <div class="container">
-        <div class="menu-intro">
-          <p class="kicker">Uma pausa gostosa</p>
-          <h2 class="serif">Nosso cardápio</h2>
-          <p>Escolha seus favoritos e monte seu pedido.</p>
-        </div>
-        <div class="section-label">Salgados & doces</div>
-        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    <section class="cardapio" id="cardapio">
+      <div class="titulo-secao">
+        <div><div class="etiqueta">nosso cardápio</div><h2>Escolha seu momento</h2></div>
+        <span class="observacao">Tudo preparado na hora</span>
       </div>
-      <div class="bottom-bar"><button class="primary-btn" type="button" onclick="showScreen('order')"><span>Ver pedido</span><span class="count-pill" id="menuCount" aria-label="Quantidade de itens">0</span></button></div>
+      <input class="busca" id="busca" type="search" placeholder="Buscar no cardápio..." aria-label="Buscar no cardápio">
+      <div class="categorias" id="categorias" aria-label="Categorias do cardápio"></div>
+      <div class="lista" id="lista-produtos" aria-live="polite"></div>
     </section>
 
-    <section class="screen" id="order" aria-label="Seu pedido">
-      <header class="app-header">
-        <button class="back-btn" type="button" onclick="showScreen('menu')"><span aria-hidden="true">←</span> Cardápio</button>
-        <div class="brand">Seu pedido</div>
-        <span class="header-note">Café da Luz</span>
-      </header>
-      <div class="container order-wrap">
-        <p class="kicker">Quase pronto</p>
-        <h2 class="order-title">Confira seu pedido</h2>
-        <p class="order-subtitle">Revise os itens e conte pra gente como podemos identificar seu pedido.</p>
-        <div class="order-card">
-          <div class="cart-list" id="cartList"></div>
-          <div class="total-row"><span id="totalLabel">Total</span><strong id="cartTotal">R$ 0,00</strong></div>
-          <p class="total-caption" id="totalCaption"></p>
-        </div>
-        <div class="order-card form-card">
-          <div class="field"><label for="customerName">Seu nome <span aria-hidden="true">*</span></label><input id="customerName" type="text" placeholder="Como podemos te chamar?" autocomplete="name" required maxlength="100"></div>
-          <p class="form-hint">Campo obrigatório para enviar seu pedido.</p>
-          <div class="field"><label for="observations">Observações <span style="font-weight:400;color:var(--muted)">(opcional)</span></label><textarea id="observations" placeholder="Alguma observação sobre seu pedido?" maxlength="500"></textarea></div>
-        </div>
-        <div class="order-actions">
-          <button class="whatsapp-btn" id="sendOrder" type="button" onclick="sendWhatsApp()"><span aria-hidden="true">◉</span> Enviar pedido pelo WhatsApp</button>
-          <button class="continue-btn" type="button" onclick="showScreen('menu')">Continuar comprando</button>
-        </div>
-        <p class="footer-note">O pedido será enviado pelo WhatsApp para confirmação.<br>Pagamento combinado diretamente com a cafeteria.</p>
-      </div>
+    <section class="informacoes" id="contato">
+      <div><strong>Venha olhar nossa vitrine</strong><br>Instagram: @cafedaluzcleve</div>
+      <div><strong>Segunda a sexta</strong><br>08:00 às 10:30 · 15:00 às 19:00</div>
+      <a href="https://wa.me/554699289995" target="_blank" rel="noopener noreferrer">
+        <strong>Fale com a gente</strong><br>+55 46 9928-0995
+      </a>
     </section>
   </main>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <a class="assinatura" href="https://wa.me/5546999251468" target="_blank" rel="noopener noreferrer">
+    <span class="assinatura-logo" aria-hidden="true">i</span>
+    <span><b>IZ</b><small>apps & sites</small><em>criado por Izaque</em></span>
+  </a>
+  <button class="carrinho-flutuante" id="botao-flutuante" type="button" onclick="abrirCarrinho()" hidden>
+    Ver meu pedido · <span id="total-flutuante">R$ 0,00</span>
+  </button>
+  <aside class="carrinho" id="carrinho" aria-label="Seu pedido" hidden>
+    <div class="carrinho-cabecalho">
+      <div><div class="etiqueta">seu pedido</div><h2>Uma pausa deliciosa</h2></div>
+      <button class="fechar" type="button" onclick="fecharCarrinho()" aria-label="Fechar pedido">×</button>
+    </div>
+    <div id="lista-carrinho"></div>
+    <div id="finalizacao" hidden>
+      <input class="localizacao" id="localizacao" placeholder="Localização ou endereço (opcional)" aria-label="Localização ou endereço">
+      <p>Subtotal: <strong id="subtotal">R$ 0,00</strong></p>
+      <button class="whatsapp" type="button" onclick="enviarWhatsApp()">Pedir pelo WhatsApp ↗</button>
+    </div>
+  </aside>
 
   <script>
-    const products = [
-      {id:'coxinha-costela',name:'Coxinha de Costela (10 un.)',price:56.90,image:'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80',alt:'Salgados dourados'},
-      {id:'coxinha-frango',name:'Coxinha de Frango (10 un.)',price:41.90,image:'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=700&q=80',alt:'Coxinhas de frango'},
-      {id:'torta-fria',name:'Torta Fria de Frango',price:null,image:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80',alt:'Torta salgada'},
-      {id:'cookie-red-velvet',name:'Cookie Red Velvet',price:null,image:'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=700&q=80',alt:'Cookies artesanais'},
-      {id:'macarons',name:'Macarons',price:null,image:'https://images.unsplash.com/photo-1569864358642-9d1684040f43?auto=format&fit=crop&w=700&q=80',alt:'Macarons coloridos'},
-      {id:'bolo-chocolate',name:'Bolo de Chocolate',price:null,image:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80',alt:'Bolo de chocolate'},
-      {id:'torta-limao',name:'Torta de Limão',price:null,image:'https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=700&q=80',alt:'Torta doce'},
-      {id:'cafe',name:'Café',price:null,image:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=700&q=80',alt:'Xícara de café'}
+    const numeroWhatsApp = "554699289995";
+    const produtos = [
+      ["Café passado", "Café preto, passado na hora", 5, "Cafés quentes", "quente"],
+      ["Café com leite", "", 7, "Cafés quentes", "quente"],
+      ["Café expresso", "", 8, "Cafés quentes", "quente"],
+      ["Café expresso duplo", "", 12, "Cafés quentes", "quente"],
+      ["Café expresso americano", "", 12, "Cafés quentes", "quente"],
+      ["Café expresso com leite", "", 10, "Cafés quentes", "quente"],
+      ["Cappuccino italiano", "Com canela e cacau", 12, "Cafés quentes", "quente"],
+      ["Cappuccino brasileiro", "", 18, "Cafés quentes", "ambos"],
+      ["Cappuccino com avelã", "", 18, "Cafés quentes", "ambos"],
+      ["Cappuccino com baunilha", "", 18, "Cafés quentes", "ambos"],
+      ["Mocaccino", "", 20, "Cafés quentes", "ambos"],
+      ["Chocolate quente", "", 18, "Cafés quentes", "quente"],
+      ["Chá", "Diversos sabores", 8, "Cafés quentes", "quente"],
+      ["Água mineral", "", 4, "Bebidas geladas", "gelado"],
+      ["Água com gás", "", 5, "Bebidas geladas", "gelado"],
+      ["Refrigerante lata", "", 8.5, "Bebidas geladas", "gelado"],
+      ["Energético", "", 14, "Bebidas geladas", "gelado"],
+      ["Suco de laranja", "", 10, "Bebidas geladas", "gelado"],
+      ["Suco de morango", "", 10, "Bebidas geladas", "gelado"],
+      ["Suco de abacaxi", "", 10, "Bebidas geladas", "gelado"],
+      ["Soda Italiana Morango", "", 18, "Bebidas geladas", "gelado"],
+      ["Soda Italiana Blueberry", "", 18, "Bebidas geladas", "gelado"],
+      ["Soda Italiana Maçã Verde", "", 18, "Bebidas geladas", "gelado"],
+      ["Soda Italiana Limão Siciliano", "", 18, "Bebidas geladas", "gelado"],
+      ["Bauru", "", 10, "Salgados", "normal"],
+      ["Misto Quente", "", 8, "Salgados", "normal"],
+      ["Pão de Queijo", "", 5, "Salgados", "normal"],
+      ["Empadinha", "", 10, "Salgados", "normal"],
+      ["Pão com ovo e queijo prensado", "", 10, "Salgados", "normal"],
+      ["Torrada com ovos", "", 10, "Salgados", "normal"],
+      ["Croissant Abacate com Bacon", "", 20, "Salgados", "normal"],
+      ["Croissant Presunto e Queijo", "", 20, "Salgados", "normal"],
+      ["Croissant Lombo Canadense", "", 20, "Salgados", "normal"],
+      ["Croissant Rúcula com Salame", "", 20, "Salgados", "normal"],
+      ["Cookie", "", 6, "Doces", "normal"],
+      ["Croissant de Kinder Bueno", "", 20, "Doces", "normal"],
+      ["Croissant Nutella e Morango", "", 20, "Doces", "normal"],
+      ["Waffle Chocolate", "", 15, "Doces", "normal"],
+      ["Waffle Nutella e Morango", "", 15, "Doces", "normal"]
     ];
-    const cart = {};
-    const formatPrice = value => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value);
 
-    function renderProducts(){
-      const grid=document.getElementById('productGrid');
-      grid.innerHTML=products.map(product=>{
-        const quantity=cart[product.id]||0;
-        return `<article class="product-card">
-          <div class="product-photo"><img src="${product.image}" alt="${product.alt}" loading="lazy" onerror="this.remove();this.parentElement.innerHTML='<span class=\'placeholder\' aria-hidden=\'true\'>☕</span>'"></div>
-          <div class="product-info"><h3>${product.name}</h3>
-          <p class="product-price ${product.price===null?'consult':''}">${product.price===null?'Consultar preço':formatPrice(product.price)}</p>
-          <button class="add-btn ${quantity?'added':''}" type="button" onclick="addItem('${product.id}')" aria-label="Adicionar ${product.name}">${quantity?'Adicionado · +':'Adicionar'}</button>
-          </div>
-        </article>`;
-      }).join('');
-      updateCount();
+    let categoriaAtual = "Todos";
+    let carrinho = {};
+    let favoritos = [];
+    const temperaturas = {};
+    const nomesCategorias = ["Todos", "Cafés quentes", "Bebidas geladas", "Salgados", "Doces"];
+    const escaparHTML = valor => String(valor).replace(/[&<>"']/g, caractere => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[caractere]);
+
+    function dinheiro(valor) {
+      return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
-    function addItem(id){cart[id]=(cart[id]||0)+1;renderProducts();toast('Item adicionado ao pedido');}
-    function changeQuantity(id,change){const next=(cart[id]||0)+change;if(next<=0)delete cart[id];else cart[id]=next;renderProducts();renderCart();}
-    function itemCount(){return Object.values(cart).reduce((sum,n)=>sum+n,0)}
-    function updateCount(){document.getElementById('menuCount').textContent=itemCount()}
-    function renderCart(){
-      const list=document.getElementById('cartList');
-      const selected=products.filter(p=>cart[p.id]);
-      if(!selected.length){list.innerHTML='<div class="empty"><div class="empty-icon" aria-hidden="true">☕</div><p>Seu pedido está vazio.<br>Escolha algo gostoso no cardápio!</p></div>';}
-      else list.innerHTML=selected.map(p=>`<div class="cart-row"><div><div class="cart-name">${p.name}</div><div class="cart-unit">${p.price===null?'Preço a consultar':`${formatPrice(p.price)} cada · subtotal ${formatPrice(p.price*cart[p.id])}`}</div></div><div class="cart-controls"><button class="qty-btn" type="button" onclick="changeQuantity('${p.id}',-1)" aria-label="Diminuir ${p.name}">−</button><span class="qty-number" aria-label="Quantidade">${cart[p.id]}</span><button class="qty-btn" type="button" onclick="changeQuantity('${p.id}',1)" aria-label="Aumentar ${p.name}">+</button></div></div>`).join('');
-      const known=selected.reduce((sum,p)=>sum+(p.price===null?0:p.price*cart[p.id]),0);
-      const hasUnknown=selected.some(p=>p.price===null);
-      document.getElementById('cartTotal').textContent=known===0?'A consultar':formatPrice(known)+(hasUnknown?'*':'');
-      document.getElementById('totalLabel').textContent=hasUnknown?'Total parcial':'Total';
-      document.getElementById('totalCaption').textContent=hasUnknown?'* Há item(ns) com preço a consultar. O valor final será confirmado pela cafeteria.':'';
-      document.getElementById('sendOrder').disabled=selected.length===0;
+
+    function renderizarCategorias() {
+      document.getElementById("categorias").innerHTML = nomesCategorias.map(nome => `
+        <button type="button" class="${categoriaAtual === nome ? "ativa" : ""}"
+          aria-pressed="${categoriaAtual === nome}" data-categoria="${escaparHTML(nome)}">
+          ${escaparHTML(nome)}
+        </button>
+      `).join("");
     }
-    function showScreen(id){document.querySelectorAll('.screen').forEach(screen=>screen.classList.toggle('active',screen.id===id));if(id==='order')renderCart();window.scrollTo({top:0,behavior:'smooth'});}
-    function sendWhatsApp(){
-      const name=document.getElementById('customerName').value.trim();
-      const nameInput=document.getElementById('customerName');
-      if(!name){nameInput.setCustomValidity('Por favor, informe seu nome.');nameInput.reportValidity();nameInput.addEventListener('input',()=>nameInput.setCustomValidity(''),{once:true});nameInput.focus();return;}
-      const selected=products.filter(p=>cart[p.id]);
-      if(!selected.length){toast('Adicione ao menos um item ao pedido.');return;}
-      const unknown=selected.some(p=>p.price===null);
-      const known=selected.reduce((sum,p)=>sum+(p.price===null?0:p.price*cart[p.id]),0);
-      const lines=selected.map(p=>`• ${p.name} — ${cart[p.id]}x — ${p.price===null?'preço a consultar':`${formatPrice(p.price)} cada (subtotal ${formatPrice(p.price*cart[p.id])})`}`);
-      const totalText=unknown?(known>0?`Total parcial: ${formatPrice(known)} (itens a consultar não incluídos)`:'Total: a consultar'):`Total: ${formatPrice(known)}`;
-      const observations=document.getElementById('observations').value.trim();
-      const message=[`Olá! Quero fazer um pedido no Café da Luz.`,``,`Nome: ${name}`,``,`Itens:`,...lines,``,totalText,``,`Observações: ${observations||'Nenhuma'}`].join('\n');
-      window.open(`https://wa.me/5546999280995?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
+
+    function selecionarCategoria(nome) {
+      categoriaAtual = nome;
+      renderizarCategorias();
+      mostrarProdutos();
     }
-    let toastTimer;
-    function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400)}
-    renderProducts();
+
+    function chaveItem(nome) {
+      const produto = produtos.find(item => item[0] === nome);
+      return produto[4] === "ambos" ? `${nome} (${temperaturas[nome] || "Quente"})` : nome;
+    }
+
+    function adicionar(nome) {
+      const chave = chaveItem(nome);
+      carrinho[chave] = (carrinho[chave] || 0) + 1;
+      mostrarProdutos();
+      atualizarCarrinho();
+    }
+
+    function remover(chave) {
+      if (!carrinho[chave]) return;
+      carrinho[chave]--;
+      if (carrinho[chave] <= 0) delete carrinho[chave];
+      mostrarProdutos();
+      atualizarCarrinho();
+    }
+
+    function alternarFavorito(nome) {
+      favoritos = favoritos.includes(nome)
+        ? favoritos.filter(item => item !== nome)
+        : [...favoritos, nome];
+      mostrarProdutos();
+    }
+
+    function mostrarProdutos() {
+      const busca = document.getElementById("busca").value.trim().toLocaleLowerCase("pt-BR");
+      const filtrados = produtos.filter(([nome, descricao, , categoria]) =>
+        (categoriaAtual === "Todos" || categoria === categoriaAtual) &&
+        (`${nome} ${descricao}`.toLocaleLowerCase("pt-BR").includes(busca))
+      );
+
+      document.getElementById("lista-produtos").innerHTML = filtrados.map(produto => {
+        const [nome, descricao, preco, categoria, temperatura] = produto;
+        const quantidade = Object.entries(carrinho)
+          .filter(([chave]) => chave === nome || chave.startsWith(`${nome} (`))
+          .reduce((total, [, valor]) => total + valor, 0);
+        const favorito = favoritos.includes(nome);
+        const nomeSeguro = escaparHTML(nome);
+        const opcoesTemperatura = temperatura === "ambos" ? `
+          <div class="temperaturas" data-temperaturas="${nomeSeguro}">
+            ${["Quente", "Gelado"].map(opcao => `
+              <button type="button" class="${(temperaturas[nome] || "Quente") === opcao ? "selecionada" : ""}"
+                data-temperatura="${opcao}" aria-pressed="${(temperaturas[nome] || "Quente") === opcao}">${opcao}</button>
+            `).join("")}
+          </div>` : temperatura === "quente" ? "<p>☕ somente quente</p>" : "";
+        return `
+          <article class="produto">
+            <div class="produto-topo">
+              <span class="categoria">${escaparHTML(categoria)}</span>
+              <button type="button" class="favorito ${favorito ? "selecionado" : ""}"
+                data-favorito="${nomeSeguro}" aria-label="${favorito ? "Remover dos" : "Adicionar aos"} favoritos"
+                aria-pressed="${favorito}">${favorito ? "♥" : "♡"}</button>
+            </div>
+            <h3>${nomeSeguro}</h3>
+            ${descricao ? `<p>${escaparHTML(descricao)}</p>` : ""}
+            ${opcoesTemperatura}
+            <div class="rodape-produto">
+              <span class="preco">${dinheiro(preco)}</span>
+              <button type="button" class="adicionar" data-adicionar="${nomeSeguro}">+ adicionar</button>
+            </div>
+            ${quantidade ? `<small style="color:#d5ad62;margin-top:8px">${quantidade} no pedido</small>` : ""}
+          </article>`;
+      }).join("") || '<p class="vazio">Nenhum item encontrado.</p>';
+      renderizarCategorias();
+    }
+
+    function atualizarCarrinho() {
+      const chaves = Object.keys(carrinho);
+      const quantidadeTotal = Object.values(carrinho).reduce((total, quantidade) => total + quantidade, 0);
+      let subtotal = 0;
+      document.getElementById("contador").textContent = quantidadeTotal;
+      document.getElementById("botao-flutuante").hidden = quantidadeTotal === 0;
+      document.getElementById("lista-carrinho").innerHTML = chaves.length
+        ? chaves.map(chave => {
+            const nome = chave.replace(/ \((Quente|Gelado)\)$/, "");
+            const produto = produtos.find(item => item[0] === nome);
+            const quantidade = carrinho[chave];
+            subtotal += produto[2] * quantidade;
+            return `
+              <div class="item-carrinho">
+                <div><strong>${escaparHTML(chave)}</strong><small>${dinheiro(produto[2])} cada</small></div>
+                <div class="quantidade">
+                  <button type="button" data-remover="${escaparHTML(chave)}" aria-label="Remover um ${escaparHTML(nome)}">−</button>
+                  <strong>${quantidade}</strong>
+                  <button type="button" data-adicionar-chave="${escaparHTML(chave)}" aria-label="Adicionar um ${escaparHTML(nome)}">+</button>
+                </div>
+              </div>`;
+          }).join("")
+        : '<div class="vazio">Seu pedido ainda está vazio.</div>';
+      document.getElementById("finalizacao").hidden = chaves.length === 0;
+      document.getElementById("subtotal").textContent = dinheiro(subtotal);
+      document.getElementById("total-flutuante").textContent = dinheiro(subtotal);
+    }
+
+    function abrirCarrinho() {
+      document.getElementById("carrinho").hidden = false;
+      atualizarCarrinho();
+    }
+
+    function fecharCarrinho() {
+      document.getElementById("carrinho").hidden = true;
+    }
+
+    function enviarWhatsApp() {
+      const chaves = Object.keys(carrinho);
+      if (!chaves.length) return;
+      let subtotal = 0;
+      const linhas = chaves.map(chave => {
+        const nome = chave.replace(/ \((Quente|Gelado)\)$/, "");
+        const produto = produtos.find(item => item[0] === nome);
+        const valor = produto[2] * carrinho[chave];
+        subtotal += valor;
+        return `${carrinho[chave]}x ${chave} — ${dinheiro(valor)}`;
+      });
+      const localizacao = document.getElementById("localizacao").value.trim();
+      let mensagem = `Olá, Café da Luz! Gostaria de fazer este pedido:\n\n${linhas.join("\n")}\n\nSubtotal: ${dinheiro(subtotal)}`;
+      if (localizacao) mensagem += `\n\nLocalização: ${localizacao}`;
+      window.open(`https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("busca").addEventListener("input", mostrarProdutos);
+    document.getElementById("categorias").addEventListener("click", evento => {
+      const botao = evento.target.closest("[data-categoria]");
+      if (botao) selecionarCategoria(botao.dataset.categoria);
+    });
+    document.getElementById("lista-produtos").addEventListener("click", evento => {
+      const favorito = evento.target.closest("[data-favorito]");
+      const opcaoTemperatura = evento.target.closest("[data-temperatura]");
+      const adicionarBotao = evento.target.closest("[data-adicionar]");
+      if (favorito) alternarFavorito(favorito.dataset.favorito);
+      else if (opcaoTemperatura) {
+        const nome = opcaoTemperatura.closest("[data-temperaturas]").dataset.temperaturas;
+        temperaturas[nome] = opcaoTemperatura.dataset.temperatura;
+        mostrarProdutos();
+      } else if (adicionarBotao) adicionar(adicionarBotao.dataset.adicionar);
+    });
+    document.getElementById("lista-carrinho").addEventListener("click", evento => {
+      const removerBotao = evento.target.closest("[data-remover]");
+      const adicionarBotao = evento.target.closest("[data-adicionar-chave]");
+      if (removerBotao) {
+        remover(removerBotao.dataset.remover);
+      } else if (adicionarBotao) {
+        const chave = adicionarBotao.dataset.adicionarChave;
+        carrinho[chave] = (carrinho[chave] || 0) + 1;
+        atualizarCarrinho();
+      }
+    });
+
+    renderizarCategorias();
+    mostrarProdutos();
+    atualizarCarrinho();
   </script>
 </body>
 </html>
