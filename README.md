@@ -1,3 +1,3 @@
-# Relatório Nmap
+# Cardápio Café da Luz
 
-Página HTML que apresenta de forma organizada o resultado da varredura Nmap de `scanme.nmap.org`.
+Página de cardápio do Café da Luz com categorias, busca, carrinho e pedido pelo WhatsApp.
